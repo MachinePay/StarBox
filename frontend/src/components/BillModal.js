@@ -9,14 +9,14 @@ import { Plus } from 'lucide-react';
 import { billsAPI, categoriesAPI } from '../services/api';
 import { toast } from 'sonner';
 
-export default function BillModal({ open, onClose, onSuccess, categories, bill = null }) {
+export default function BillModal({ open, onClose, onSuccess, categories, bill = null, defaultType = 'company' }) {
   const [formData, setFormData] = useState({
     due_date: bill?.due_date || '',
     city: bill?.city || '',
     account: bill?.account || '',
     category: bill?.category || '',
     observations: bill?.observations || '',
-    bill_type: bill?.bill_type || 'company',
+    bill_type: bill?.bill_type || defaultType,
     amount: bill?.amount || ''
   });
   const [newCategory, setNewCategory] = useState('');
