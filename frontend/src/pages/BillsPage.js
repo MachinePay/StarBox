@@ -333,6 +333,7 @@ export default function BillsPage() {
           }}
           categories={categories}
           bill={editingBill}
+          defaultType={billType}
         />
       )}
 
