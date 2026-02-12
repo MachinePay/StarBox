@@ -161,6 +161,8 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         raise HTTPException(status_code=401, detail="Token expired")
     except jwt.JWTError:
         raise HTTPException(status_code=401, detail="Could not validate credentials")
+    except Exception:
+        raise HTTPException(status_code=401, detail="Authentication failed")
     
     user = await db.users.find_one({"id": user_id}, {"_id": 0})
     if user is None:
